@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Råvare & Opskrift</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 920px; margin: 24px auto; padding: 0 12px; line-height: 1.4; }
+      nav { margin-bottom: 20px; }
+      nav a { margin-right: 10px; }
+      .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+      label { display: block; margin: 8px 0 4px; }
+      input, select, button { padding: 8px; font-size: 14px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+      th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+      .muted { color: #666; font-size: 13px; }
+      .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+      .row > div { min-width: 180px; }
+      .summary p { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Råvarer</a>
+      <a href="opskrift.html">Opskrift</a>
+    </nav>
+
+    <h1>Råvareside</h1>
+    <p class="muted">Indtast råvarer. Pris pr. kg og pris inkl. moms (25%) beregnes automatisk.</p>
+
+    <section class="card">
+      <h2>Ny råvare</h2>
+      <form id="rawForm">
+        <div class="row">
+          <div>
+            <label for="name">Varenavn</label>
+            <input id="name" required placeholder="Fx hvedemel" />
+          </div>
+          <div>
+            <label for="unit">Købsenhed</label>
+            <input id="unit" required placeholder="Fx pose, sæk" />
+          </div>
+          <div>
+            <label for="price">Købspris (DKK)</label>
+            <input id="price" type="number" step="0.01" min="0" required />
+          </div>
+          <div>
+            <label for="weight">Vægt (kg)</label>
+            <input id="weight" type="number" step="0.001" min="0.001" required />
+          </div>
+          <div>
+            <button type="submit">Tilføj råvare</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Råvareliste</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Varenavn</th>
+            <th>Købsenhed</th>
+            <th>Købspris</th>
+            <th>Vægt (kg)</th>
+            <th>Pris pr. kg</th>
+            <th>Pris inkl. moms</th>
+          </tr>
+        </thead>
+        <tbody id="rawTableBody"></tbody>
+      </table>
+    </section>
+
+    <script src="app.js"></script>
+    <script>
+      renderRawPage();
+    </script>
+  </body>
+</html>
