@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opskrift</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 920px; margin: 24px auto; padding: 0 12px; line-height: 1.4; }
+      nav { margin-bottom: 20px; }
+      nav a { margin-right: 10px; }
+      .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+      label { display: block; margin: 8px 0 4px; }
+      input, select, button { padding: 8px; font-size: 14px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+      th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+      .muted { color: #666; font-size: 13px; }
+      .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+      .summary p { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Råvarer</a>
+      <a href="opskrift.html">Opskrift</a>
+    </nav>
+
+    <h1>Opskriftsside</h1>
+    <p class="muted">Vælg råvarer og mængde i kg for at beregne total vægt, total pris og pris pr. kg.</p>
+
+    <section class="card">
+      <h2>Tilføj ingrediens</h2>
+      <form id="recipeForm">
+        <div class="row">
+          <div>
+            <label for="rawSelect">Råvare</label>
+            <select id="rawSelect" required></select>
+          </div>
+          <div>
+            <label for="amount">Mængde (kg)</label>
+            <input id="amount" type="number" step="0.001" min="0.001" required />
+          </div>
+          <div>
+            <button type="submit">Tilføj til opskrift</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Ingredienser i opskrift</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Råvare</th>
+            <th>Mængde (kg)</th>
+            <th>Pris pr. kg</th>
+            <th>Linjepris</th>
+          </tr>
+        </thead>
+        <tbody id="recipeTableBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card summary">
+      <h2>Opsummering</h2>
+      <p><strong>Total vægt:</strong> <span id="totalWeight">0.000</span> kg</p>
+      <p><strong>Total pris:</strong> <span id="totalPrice">0.00</span> DKK</p>
+      <p><strong>Pris pr. kg:</strong> <span id="totalPricePerKg">0.00</span> DKK/kg</p>
+    </section>
+
+    <script src="app.js"></script>
+    <script>
+      renderRecipePage();
+    </script>
+  </body>
+</html>
